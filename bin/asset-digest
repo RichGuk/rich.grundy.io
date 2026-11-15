@@ -2,11 +2,11 @@
 import fs from 'fs'
 import crypto from 'crypto'
 import path from 'path'
-import glob from 'glob'
+import { globSync } from 'glob'
 import zlib from 'zlib'
 
 let manifest = {}
-glob.sync('dist/assets/{css,js}/*').forEach((originalFile) => {
+globSync('dist/assets/{css,js}/*').forEach((originalFile) => {
   const file = originalFile.replace('dist', '')
   const extName = path.extname(file)
   const baseName = path.basename(file, extName)
